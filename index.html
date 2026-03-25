@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Night Out near 6500 E Marina Dr, Long Beach, CA</title>
+  <style>
+    body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#0c1224;color:#eef2ff}
+    .wrap{max-width:1140px;margin:0 auto;padding:22px}
+    .hero{background:linear-gradient(135deg,#18305c,#121f3d);border:1px solid #2e4576;border-radius:16px;padding:22px;margin-bottom:14px}
+    h1{margin:0 0 8px;font-size:30px}.sub{color:#b7c7ee;line-height:1.45}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.tag{font-size:12px;background:#203666;color:#cfe0ff;padding:6px 10px;border-radius:999px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+    .card{background:#121b33;border:1px solid #2a3f6b;border-radius:12px;padding:12px}
+    .name{font-size:19px;font-weight:700}.meta{font-size:13px;color:#9fb1dd;margin:4px 0 8px}
+    .summary,.why{font-size:14px;line-height:1.45;margin:8px 0}
+    .links a{display:inline-block;margin:4px 8px 0 0;padding:7px 10px;border-radius:8px;text-decoration:none;font-size:13px}
+    .review{background:#1f2a52;color:#bfdbfe}.reserve{background:#14532d;color:#bbf7d0}.menu{background:#7c2d12;color:#ffedd5}
+    .site{background:#3f3f46;color:#e4e4e7}.map{background:#0f766e;color:#ccfbf1}.ride{background:#4c1d95;color:#f3e8ff}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>🌴 Night Out Near 6500 E Marina Dr, Long Beach, CA</h1>
+      <div class="sub">Curated date-night options for 2 people around Alamitos Bay / Naples Island / Belmont Shore with links for reviews, reservations, menus, maps, and rides.</div>
+      <div class="tags">
+        <span class="tag">Best romantic pick: Roe Seafood</span>
+        <span class="tag">Best upscale option: Nick's on 2nd</span>
+        <span class="tag">Best casual choice: Open Sesame</span>
+        <span class="tag">Best dessert stop: Creme De La Crepe</span>
+        <span class="tag">Best bar: Aji Peruvian</span>
+        <span class="tag">Hidden gem: Ellie's</span>
+      </div>
+    </section>
+
+    <section class="grid" id="cards"></section>
+  </div>
+
+<script>
+const places=[
+  {name:"Roe Seafood",category:"restaurant",type:"Seafood",area:"Belmont Shore",price:"$$$",summary:"Frequently favored for polished seafood and intimate dinner ambiance.",why:"Strong romantic fit for a 2-person date with elevated but relaxed service.",review:"https://www.yelp.com/search?find_desc=Roe+Seafood+Long+Beach",reserve:"https://www.opentable.com/s?term=Roe%20Seafood%20Long%20Beach",menu:"https://www.google.com/search?q=Roe+Seafood+Long+Beach+menu",site:"https://www.roeseafood.com/",address:"5374 E 2nd St, Long Beach, CA 90803"},
+  {name:"Nick's on 2nd",category:"restaurant",type:"American / Steakhouse",area:"Belmont Shore",price:"$$$",summary:"Known for consistency, upscale comfort menu, and great date-night service.",why:"Great upscale option with easy date-night execution.",review:"https://www.yelp.com/search?find_desc=Nick%27s+on+2nd+Long+Beach",reserve:"https://www.opentable.com/s?term=Nicks%20on%202nd%20Long%20Beach",menu:"https://www.google.com/search?q=Nick%27s+on+2nd+Long+Beach+menu",site:"https://www.nicksrestaurants.com/",address:"4901 E 2nd St, Long Beach, CA 90803"},
+  {name:"Open Sesame",category:"restaurant",type:"Lebanese",area:"Belmont Shore",price:"$$",summary:"Consistently well-liked for flavorful plates and warm neighborhood vibe.",why:"Casual-but-romantic option with shareable menu energy.",review:"https://www.yelp.com/search?find_desc=Open+Sesame+Long+Beach",reserve:"https://www.opentable.com/s?term=Open%20Sesame%20Long%20Beach",menu:"https://www.google.com/search?q=Open+Sesame+Long+Beach+menu",site:"https://www.opensesamegrill.com/",address:"5215 E 2nd St, Long Beach, CA 90803"},
+  {name:"Saint & Second",category:"restaurant/bar",type:"New American",area:"Belmont Shore",price:"$$$",summary:"Popular stylish room, craft cocktails, and modern menu draw date-night crowd.",why:"Balanced choice for dinner + drinks in one place.",review:"https://www.yelp.com/search?find_desc=Saint+and+Second+Long+Beach",reserve:"https://www.opentable.com/s?term=Saint%20and%20Second%20Long%20Beach",menu:"https://www.google.com/search?q=Saint+and+Second+Long+Beach+menu",site:"https://www.saintandsecond.com/",address:"4828 E 2nd St, Long Beach, CA 90803"},
+  {name:"Boathouse on the Bay",category:"restaurant",type:"Seafood / Waterfront",area:"Alamitos Bay",price:"$$$",summary:"Scenic waterfront setting and broad seafood menu with classic date appeal.",why:"Best if you want views and a slower romantic pace.",review:"https://www.yelp.com/search?find_desc=Boathouse+on+the+Bay+Long+Beach",reserve:"https://www.opentable.com/s?term=Boathouse%20on%20the%20Bay%20Long%20Beach",menu:"https://www.google.com/search?q=Boathouse+on+the+Bay+Long+Beach+menu",site:"https://www.boathouseonthebay.com/",address:"190 N Marina Dr, Long Beach, CA 90803"},
+  {name:"Ubuntu The Restaurant",category:"restaurant",type:"Californian / Farm-to-table",area:"Long Beach",price:"$$$",summary:"Well-regarded modern concept with thoughtful menu and polished atmosphere.",why:"Great upscale-casual date option for food-focused couples.",review:"https://www.yelp.com/search?find_desc=Ubuntu+The+Restaurant+Long+Beach",reserve:"https://www.opentable.com/s?term=Ubuntu%20The%20Restaurant%20Long%20Beach",menu:"https://www.google.com/search?q=Ubuntu+The+Restaurant+Long+Beach+menu",site:"https://www.ubuntu-lb.com/",address:"335 Nieto Ave, Long Beach, CA 90814"},
+  {name:"Aji Peruvian Cuisine",category:"restaurant/bar",type:"Peruvian",area:"Belmont Shore",price:"$$",summary:"Lively crowd favorite with strong cocktail and ceviche reputation.",why:"Best bar-forward vibe while keeping dinner quality high.",review:"https://www.yelp.com/search?find_desc=Aji+Peruvian+Long+Beach",reserve:"https://www.opentable.com/s?term=Aji%20Peruvian%20Long%20Beach",menu:"https://www.google.com/search?q=Aji+Peruvian+Long+Beach+menu",site:"https://www.ajiperuvian.com/",address:"3939 E Broadway, Long Beach, CA 90803"},
+  {name:"Ellie's",category:"restaurant",type:"Italian",area:"Long Beach",price:"$$$",summary:"Frequently praised neighborhood fine-casual Italian with date-night ambiance.",why:"Hidden-gem pick for intimate dinner and quality pasta/wine.",review:"https://www.yelp.com/search?find_desc=Ellies+Long+Beach+CA",reserve:"https://www.opentable.com/s?term=Ellies%20Long%20Beach",menu:"https://www.google.com/search?q=Ellies+Long+Beach+menu",site:"https://www.ellieslb.com/",address:"204 Orange Ave, Long Beach, CA 90802"},
+  {name:"Michael's on Naples",category:"restaurant",type:"Italian / Fine Dining",area:"Naples Island",price:"$$$$",summary:"Classic fine-dining date destination with premium service and wine list.",why:"Best choice for a high-end romantic night.",review:"https://www.yelp.com/search?find_desc=Michaels+on+Naples+Long+Beach",reserve:"https://www.opentable.com/s?term=Michaels%20on%20Naples%20Long%20Beach",menu:"https://www.google.com/search?q=Michael%27s+on+Naples+Long+Beach+menu",site:"https://www.michaelsonnaples.com/",address:"5620 E 2nd St, Long Beach, CA 90803"},
+  {name:"Creme De La Crepe",category:"dessert/cafe",type:"Creperie",area:"Belmont Shore",price:"$$",summary:"Reliable sweet-stop for dessert and coffee after dinner nearby.",why:"Easy dessert add-on for a complete date-night route.",review:"https://www.yelp.com/search?find_desc=Creme+De+La+Crepe+Long+Beach",reserve:"Reservations: Not available",menu:"https://www.google.com/search?q=Creme+De+La+Crepe+Long+Beach+menu",site:"https://www.cremedelacrepe.com/",address:"400 E 1st St, Long Beach, CA 90802"}
+];
+
+const map=a=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a)}`;
+const ride=a=>`https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(a)}`;
+const cards=document.getElementById('cards');
+cards.innerHTML=places.map((p,i)=>`<article class="card"><div class="name">${i+1}. ${p.name}</div><div class="meta">${p.category} • ${p.type} • ${p.area} ${p.price?`• ${p.price}`:''}</div><div class="summary"><b>Review summary:</b> ${p.summary}</div><div class="why"><b>Why it matches:</b> ${p.why}</div><div class="links"><a class="review" target="_blank" rel="noopener" href="${p.review}">Reviews</a>${p.reserve.startsWith('http')?`<a class="reserve" target="_blank" rel="noopener" href="${p.reserve}">Reservations</a>`:`<a class="reserve" href="#" onclick="return false">Reservations unavailable</a>`}<a class="menu" target="_blank" rel="noopener" href="${p.menu}">Menu</a><a class="site" target="_blank" rel="noopener" href="${p.site}">Restaurant Website</a><a class="map" target="_blank" rel="noopener" href="${map(p.address)}">Map</a><a class="ride" target="_blank" rel="noopener" href="${ride(p.address)}">Ride request</a></div></article>`).join('');
+</script>
+</body>
+</html>
